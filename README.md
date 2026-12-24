@@ -1,6 +1,17 @@
 # roboRob
 
-Robotics stack for a dual-Pi setup:
+**A distributed robotics platform combining onboard AI perception with real-time motion control across two Raspberry Pi systems.**
+
+## Overview
+
+roboRob is a working robotics prototype that demonstrates hardware and software integration in a real-world, safety-critical environment. It separates high-level perception from low-level motor control:
+
+- **RoboBrain:** A Raspberry Pi 5 and Hailo-10H AI accelerator run dual-camera perception, semantic segmentation, stereo depth processing, and traversability analysis.
+- **RoboWheels:** A Raspberry Pi Zero 2 W receives AI commands and radio control, then manages motor actuation, braking, fail-safes, and speed and acceleration limits.
+
+The systems communicate through an auto-reconnecting USB serial connection using newline-delimited JSON. The project also includes stereo camera calibration, Hailo inference support, radio-control override, automated deployment, and comprehensive component tests.
+
+**Technologies:** Python, Raspberry Pi, Hailo AI, OpenCV, Picamera2, USB serial, CRSF radio, GPIO motor control
 
 ## RoboWheels in action
 
@@ -27,4 +38,3 @@ Robotics stack for a dual-Pi setup:
 |-----------|----------|------|
 | [robowheels/](robowheels/) | Raspberry Pi Zero 2 W | Motion: CRSF radio, motors, brakes, USB gadget AI serial |
 | [robobrain/](robobrain/) | Raspberry Pi 5 + AI HAT+ | Perception and AI movement commands to robowheels |
-
